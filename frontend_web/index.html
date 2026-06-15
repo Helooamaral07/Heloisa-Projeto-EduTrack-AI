@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack AI — Assistente Educacional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/web/styles.css?v=4" />
+</head>
+<body>
+  <!-- ===================== AUTH ===================== -->
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-aside">
+      <div class="aside-inner">
+        <div class="brand brand-lg">
+          <span class="brand-logo" data-icon="cap"></span>
+          <span class="brand-name">EduTrack AI</span>
+        </div>
+        <h2 class="aside-title">Organize seus estudos com clareza e inteligência.</h2>
+        <p class="aside-text">Acompanhe disciplinas, tarefas e progresso — e receba insights personalizados gerados por IA.</p>
+        <ul class="aside-points">
+          <li><span data-icon="target"></span> Progresso ponderado por carga horária</li>
+          <li><span data-icon="sparkle"></span> Recomendações inteligentes</li>
+          <li><span data-icon="shield"></span> Seus dados, privados e isolados</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="brand brand-mobile">
+          <span class="brand-logo" data-icon="cap"></span>
+          <span class="brand-name">EduTrack AI</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-auth-tab="login">Entrar</button>
+          <button class="tab" data-auth-tab="register">Criar conta</button>
+          <button class="tab" data-auth-tab="recover">Recuperar</button>
+        </div>
+
+        <!-- Login -->
+        <form id="loginForm" class="auth-pane">
+          <h1 class="auth-h">Bem-vindo de volta</h1>
+          <p class="auth-p">Entre para continuar seus estudos.</p>
+          <div class="field"><label for="logEmail">Email</label>
+            <div class="input-icon"><span data-icon="mail"></span><input id="logEmail" type="email" placeholder="voce@email.com" autocomplete="email" /></div></div>
+          <div class="field"><label for="logPass">Senha</label>
+            <div class="input-icon"><span data-icon="lock"></span><input id="logPass" type="password" placeholder="Sua senha" autocomplete="current-password" /></div></div>
+          <button class="btn btn-block" type="submit">Entrar</button>
+        </form>
+
+        <!-- Register -->
+        <form id="registerForm" class="auth-pane hidden">
+          <h1 class="auth-h">Crie sua conta</h1>
+          <p class="auth-p">Leva menos de um minuto.</p>
+          <div class="field"><label for="regEmail">Email</label>
+            <div class="input-icon"><span data-icon="mail"></span><input id="regEmail" type="email" placeholder="voce@email.com" autocomplete="email" /></div></div>
+          <div class="field"><label for="regPass">Senha</label>
+            <div class="input-icon"><span data-icon="lock"></span><input id="regPass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" /></div>
+            <span class="hint">Use ao menos 6 caracteres.</span></div>
+          <button class="btn btn-block" type="submit">Criar conta</button>
+        </form>
+
+        <!-- Recover -->
+        <form id="recoverForm" class="auth-pane hidden">
+          <h1 class="auth-h">Recuperar senha</h1>
+          <p class="auth-p">Enviaremos um token para redefinir sua senha.</p>
+          <div class="field"><label for="fpEmail">Email</label>
+            <div class="input-icon"><span data-icon="mail"></span><input id="fpEmail" type="email" placeholder="voce@email.com" /></div></div>
+          <button class="btn btn-ghost btn-block" type="button" id="btnForgot">Enviar instruções</button>
+
+          <div id="recoverInfo" class="callout hidden"></div>
+
+          <div id="resetFields" class="hidden">
+            <div class="field" style="margin-top:16px;"><label for="rpToken">Token</label>
+              <div class="input-icon"><span data-icon="key"></span><input id="rpToken" placeholder="Token recebido" /></div></div>
+            <div class="field"><label for="rpPass">Nova senha</label>
+              <div class="input-icon"><span data-icon="lock"></span><input id="rpPass" type="password" placeholder="Nova senha" autocomplete="new-password" /></div></div>
+            <button class="btn btn-block" type="submit">Redefinir senha</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="appScreen" class="app hidden">
+    <div class="scrim" id="navScrim"></div>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo" data-icon="cap"></span>
+        <span class="brand-name">EduTrack AI</span>
+      </div>
+      <span class="nav-label">Menu</span>
+      <button class="nav-item active" data-view="dashboard"><span class="nav-ic" data-icon="grid"></span> Dashboard</button>
+      <button class="nav-item" data-view="subjects"><span class="nav-ic" data-icon="book"></span> Disciplinas</button>
+      <button class="nav-item" data-view="tasks"><span class="nav-ic" data-icon="checks"></span> Tarefas</button>
+      <div class="sidebar-foot">
+        <button class="nav-item" id="btnTheme2"><span class="nav-ic" data-icon="moon"></span> Alternar tema</button>
+        <button class="nav-item" id="btnLogout2"><span class="nav-ic" data-icon="logout"></span> Sair</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu"><span data-icon="menu"></span></button>
+          <h1 id="viewTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnTheme" aria-label="Alternar tema" title="Alternar tema"><span data-icon="moon"></span></button>
+          <div class="user-chip">
+            <span class="avatar" id="userAvatar">U</span>
+            <span class="user-email" id="userEmail"></span>
+          </div>
+          <button class="icon-btn" id="btnLogout" aria-label="Sair" title="Sair"><span data-icon="logout"></span></button>
+        </div>
+      </header>
+
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <div id="modalRoot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/web/main.js?v=4"></script>
+</body>
+</html>

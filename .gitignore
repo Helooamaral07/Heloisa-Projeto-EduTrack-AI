@@ -1,0 +1,17 @@
+# Segredos e ambiente
+.env
+
+# Banco local (dados de runtime)
+python_ai/local.db
+python_ai/local.db-journal
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
